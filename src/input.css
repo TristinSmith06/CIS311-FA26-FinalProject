@@ -76,6 +76,11 @@
   fill: #ffffff;
 }
 
+@utility footer_nav_link{
+  /* outline: 2px solid red; */
+  text-align: center;
+  width: 100%;
+}
 
 .parallax-section {
     position: relative;
@@ -83,7 +88,7 @@
     height: 500px;
     overflow: clip;
     isolation: isolate;
-    margin-top: 500px;
+    /* margin-top: 500px; */
 }
 
 .parallax-image {
@@ -107,6 +112,27 @@
   background-size: cover;
   background-repeat: no-repeat;
 }
+
+#nutrition_facts tr{
+  /* margin-inline: 20px; */
+
+  border-top: 1px solid gray;
+  /* padding-block: 10px; */
+  background-color: white;
+  transition: background-color 0.3s ease;
+}
+
+#nutrition_facts tr:hover{
+  background-color: rgb(235, 235, 235);
+}
+
+#nutrition_facts tr td{
+  letter-spacing: 0.05em;
+  font-size: 1rem;
+  padding-block: 0.5rem;
+  padding-inline: 1rem;
+}
+
 
 
 @keyframes parallax {
