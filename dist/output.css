@@ -39,7 +39,9 @@
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
     --color-purple: #685bc7;
+    --color-purple-dark: #3b2caa;
     --color-orange: #ff6720;
+    --color-focus: #4a90e2;
     --font-heading: 'Asap', sans-serif;
     --font-script: 'Just Another Hand', cursive;
     --font-body: 'Lato', sans-serif;
@@ -257,6 +259,9 @@
   .-mt-10 {
     margin-top: calc(var(--spacing) * -10);
   }
+  .mt-1\.5 {
+    margin-top: calc(var(--spacing) * 1.5);
+  }
   .mt-4 {
     margin-top: calc(var(--spacing) * 4);
   }
@@ -271,9 +276,6 @@
   }
   .-mb-5 {
     margin-bottom: calc(var(--spacing) * -5);
-  }
-  .mb-1 {
-    margin-bottom: var(--spacing);
   }
   .mb-2 {
     margin-bottom: calc(var(--spacing) * 2);
@@ -310,6 +312,9 @@
   }
   .table {
     display: table;
+  }
+  .aspect-square {
+    aspect-ratio: 1 / 1;
   }
   .icon {
     width: 1em;
@@ -356,6 +361,15 @@
   .max-w-\[1200px\] {
     max-width: 1200px;
   }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .flex-none {
+    flex: none;
+  }
+  .basis-full {
+    flex-basis: 100%;
+  }
   .-translate-x-1\/2 {
     --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
     translate: var(--tw-translate-x) var(--tw-translate-y);
@@ -366,6 +380,18 @@
   .cursor-pointer {
     cursor: pointer;
   }
+  .snap-x {
+    scroll-snap-type: x var(--tw-scroll-snap-strictness);
+  }
+  .snap-mandatory {
+    --tw-scroll-snap-strictness: mandatory;
+  }
+  .snap-center {
+    scroll-snap-align: center;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
   .list-\[circle\] {
     list-style-type: circle;
   }
@@ -374,6 +400,9 @@
   }
   .grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .grid-cols-\[1fr_1fr_1fr\] {
     grid-template-columns: 1fr 1fr 1fr;
@@ -402,6 +431,9 @@
   .justify-items-center {
     justify-items: center;
   }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
   .gap-5 {
     gap: calc(var(--spacing) * 5);
   }
@@ -422,6 +454,12 @@
   }
   .overflow-hidden {
     overflow: hidden;
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .overscroll-x-contain {
+    overscroll-behavior-x: contain;
   }
   .rounded-3xl {
     border-radius: var(--radius-3xl);
@@ -469,6 +507,9 @@
   }
   .stroke-2 {
     stroke-width: 2;
+  }
+  .object-cover {
+    object-fit: cover;
   }
   .px-2 {
     padding-inline: calc(var(--spacing) * 2);
@@ -590,8 +631,23 @@
     outline-style: var(--tw-outline-style);
     outline-width: 1px;
   }
+  .outline-3 {
+    outline-style: var(--tw-outline-style);
+    outline-width: 3px;
+  }
+  .-outline-offset-3 {
+    outline-offset: calc(3px * -1);
+  }
+  .outline-transparent {
+    outline-color: transparent;
+  }
   .transition {
     transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-\[outline-color\] {
+    transition-property: outline-color;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
@@ -599,6 +655,10 @@
     transition-property: transform, translate, scale, rotate;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .duration-200 {
+    --tw-duration: 200ms;
+    transition-duration: 200ms;
   }
   .duration-300 {
     --tw-duration: 300ms;
@@ -633,9 +693,18 @@
     --tw-outline-style: none;
     outline-style: none;
   }
+  .focus-visible\:outline-purple-dark:focus-visible {
+    outline-color: var(--color-purple-dark);
+  }
+  .aria-\[current\=true\]\:outline-focus[aria-current="true"] {
+    outline-color: var(--color-focus);
+  }
   @media (width >= 48rem) {
     .md\:col-span-2 {
       grid-column: span 2 / span 2;
+    }
+    .md\:grid {
+      display: grid;
     }
     .md\:grid-flow-row {
       grid-auto-flow: row;
@@ -771,6 +840,11 @@
   syntax: "*";
   inherits: false;
 }
+@property --tw-scroll-snap-strictness {
+  syntax: "*";
+  inherits: false;
+  initial-value: proximity;
+}
 @property --tw-border-style {
   syntax: "*";
   inherits: false;
@@ -892,6 +966,7 @@
       --tw-rotate-z: initial;
       --tw-skew-x: initial;
       --tw-skew-y: initial;
+      --tw-scroll-snap-strictness: proximity;
       --tw-border-style: solid;
       --tw-leading: initial;
       --tw-font-weight: initial;
